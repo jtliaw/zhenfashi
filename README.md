@@ -1,3 +1,15 @@
+<p align="center">
+<img width="1024" height="1024" alt="icon" src="https://github.com/user-attachments/assets/39486982-c3f6-4e03-a87e-839a75aedf80" />
+
+
+
+</p>
+
+<h1 align="center">ShareBox</h1>
+
+<p align="center">
+
+
 # 阵法 · 洞府堪舆
 
 一个修仙风格的居家风水小工具（安卓）。手机罗盘立向，拍一张房间照片，由 AI 给出布局建议。每条建议都分开写「传统说法」和「实际好处」（通风、采光、安全、防霉），**不恐吓、不推销任何化煞物品，只给免费调整**：开窗、挪家具、清杂物。
