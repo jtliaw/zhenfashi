@@ -5,9 +5,6 @@
 
 </p>
 
-<h1 align="center">ShareBox</h1>
-
-<p align="center">
 
 
 # 阵法 · 洞府堪舆
