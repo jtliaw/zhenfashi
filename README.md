@@ -16,14 +16,14 @@
 
 > **这是个人兴趣作品，不是专业风水服务。**
 > 想认真看风水、买房、动土、装修、择日，或做任何重要决定，**请务必另外找可信的、专业的风水师傅**；涉及结构、安全、电气的问题，请找建筑师、工程师等相关专业人士。
-> 本项目**非 Google、Groq、OpenRouter 的官方产品**，与它们没有任何隶属关系。
+> 本项目**非 Google、Groq 的官方产品**，与它们没有任何隶属关系。
 
 ---
 
 ## 它能做什么
 
 - **罗盘**：读取手机方向传感器，盘面带二十四山、八卦、八方位，随手机转动。手机平放（顶端朝外）或竖起（背面朝外）都可以读。
-- **拍照并自动记录朝向**：按「拍照」的瞬间，会记下手机所对的方向，附在这张照片上。每个空间最多 4 张，每张右上角有 ✕ 可以删除。不提供相册选图，因为没有方向的照片会让 AI 判断出错。
+- **拍照并自动记录朝向**：按「拍照」的瞬间，会记下手机所对的方向，附在这张照片上。每个空间最多 4 张，每张右上角有 ✕ 可以删除。有些 AI 一次只能看 3 张（例如 Groq），App 会自动分批请 AI 看，再把结果合并，所以每个空间都可以放满 4 张，要拍几张由你决定。不提供相册选图，因为没有方向的照片会让 AI 判断出错。
 - **阵灵观宅**：选择空间（大门玄关、客厅、睡房、厨房、厕所冲凉房、阳台天台），AI 会指出该留空、该注意、可摆放之处。每一条都分开写：
   - **传统说法**（若受阻 / 若通畅会怎样）
   - **实际好处**（通风、采光、动线、卫生、安全）
@@ -47,13 +47,12 @@
 
 ## 第二步：获取 API 密钥（必做）
 
-「阵灵观宅」要用 AI 看照片，需要你**自己申请一个 API 密钥**，填进 App 里的「阵灵令牌」栏。本 App 支持下面三家，**任选一家即可**。
+「阵灵观宅」要用 AI 看照片，需要你**自己申请一个 API 密钥**，填进 App 里的「阵灵令牌」栏。本 App 支持下面两家，**任选一家即可**。
 
 | 服务 | 到哪里申请 | 说明 |
 |---|---|---|
 | **Google Gemini** | <https://aistudio.google.com/>（Google AI Studio） | 登录 Google 账号，找到 **Get API key**，创建密钥。通常有免费额度，以官网为准。 |
 | **Groq** | <https://console.groq.com/> | 注册登录后，进入 **API Keys** 创建密钥。通常有免费额度，以官网为准。 |
-| **OpenRouter** | <https://openrouter.ai/keys> | 登录后创建密钥。App 里只列出**免费且能看图**的模型，有频率限制。**免费模型的提供者可能记录或用于训练你的数据，隐私风险较高。** 首次使用免费模型，可能要到 openrouter.ai/settings/privacy 允许免费模型。 |
 
 ### 申请到之后
 
@@ -65,7 +64,6 @@
 |---|---|---|
 | Google Gemini | `gemini-flash-lite-latest` | 用不带版本号的别名，较不容易过期 |
 | Groq | `qwen/qwen3.8-27b` | 必须选**支持看图**的模型，Groq 常换模型，请用「选择模型」 |
-| OpenRouter | 自己选 | 点「选择模型」，挑免费且能看图的 |
 
 ### 关于密钥的安全
 
@@ -78,13 +76,13 @@
 
 ## 隐私与安全
 
-**你拍的照片会离开你的手机。** 观宅时，照片、补充说明和各照片的朝向，会直接发送到你所选的 AI 服务（Google、Groq 或 OpenRouter）。本项目没有自己的服务器，也不收集任何数据。各服务如何保存和使用资料，以它们的条款为准，免费额度的条款可能更宽松，请自行查看。
+**你拍的照片会离开你的手机。** 观宅时，照片、补充说明和各照片的朝向，会直接发送到你所选的 AI 服务（Google 或 Groq）。本项目没有自己的服务器，也不收集任何数据。各服务如何保存和使用资料，以它们的条款为准，免费额度的条款可能更宽松，请自行查看。
 
 App 做了这些防护：
 
 - 每个服务第一次使用前，会弹出确认，说明资料将发送到哪里。观宅按钮上方也一直显示接收方。
 - 上传前照片会重新压缩，位置、拍摄时间等隐藏信息不会带出去。
-- 网络只允许连到 Google、Groq、OpenRouter 三个 API 地址，其他一律拦截。
+- 网络只允许连到 Google、Groq 两个 API 地址，其他一律拦截。
 - Gemini 的密钥放在请求头里发送，不出现在网址中。
 - 已关闭安卓备份，关闭了调试入口。AI 的回答只当纯文字显示。
 - 「清除本机所有资料」可一键删除密钥、设置、照片和结果。
@@ -156,11 +154,10 @@ capacitor.config.json         应用名称与 ID
 
 ## English summary
 
-*Zhenfa* is a personal hobby Android app: a compass plus AI feedback on room layout, written from both a traditional feng shui view and a practical view (airflow, light, safety). It is **not professional advice**. For anything important, consult a qualified feng shui master and, for structural or safety matters, a licensed professional. You must bring your own API key (Google Gemini, Groq, or OpenRouter). Photos are sent directly from your phone to the service you choose; this project runs no server. Not affiliated with Google, Groq, or OpenRouter. MIT licensed.
+*Zhenfa* is a personal hobby Android app: a compass plus AI feedback on room layout, written from both a traditional feng shui view and a practical view (airflow, light, safety). It is **not professional advice**. For anything important, consult a qualified feng shui master and, for structural or safety matters, a licensed professional. You must bring your own API key (Google Gemini or Groq). Photos are sent directly from your phone to the service you choose; this project runs no server. Not affiliated with Google or Groq. MIT licensed.
 
 ---
 
 ## 授权
 
 MIT License，详见 `LICENSE`。
-
