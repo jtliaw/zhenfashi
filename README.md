@@ -1,5 +1,5 @@
 <p align="center">
-<img width="1024" height="1024" alt="icon" src="https://github.com/user-attachments/assets/07687844-52e3-4ac1-b306-9b46262613c1" />
+<img width="256" height="256" alt="icon" src="https://github.com/user-attachments/assets/07687844-52e3-4ac1-b306-9b46262613c1" />
 
 
 
